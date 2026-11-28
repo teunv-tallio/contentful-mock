@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "eslint src tests --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "contentful": "^11.12.10",
@@ -14,7 +16,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@tallio/contentful-mock": "file:../..",
+    "@tallio/contentful-mock": "workspace:*",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@types/react": "^18.3.12",

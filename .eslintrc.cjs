@@ -4,10 +4,14 @@ module.exports = {
   parserOptions: {
     ecmaVersion: 2020,
     sourceType: 'module',
-    project: './tsconfig.eslint.json',
+    project: [
+      './packages/*/tsconfig.eslint.json',
+      './examples/node-esm/tsconfig.json',
+      './examples/react-app/tsconfig.json',
+    ],
     tsconfigRootDir: __dirname,
   },
-  plugins: ['@typescript-eslint', 'prettier'],
+  plugins: ['@typescript-eslint', 'import', 'prettier'],
   extends: [
     'eslint:recommended',
     'plugin:@typescript-eslint/recommended',
@@ -18,15 +22,14 @@ module.exports = {
     '@typescript-eslint/no-explicit-any': 'warn',
     '@typescript-eslint/explicit-module-boundary-types': 'off',
     '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    'import/no-duplicates': ['error', { 'prefer-inline': true }],
   },
-  ignorePatterns: ['dist/', 'node_modules/', 'examples/', 'vitest.config.ts', '.eslintrc.cjs', 'commitlint.config.js'],
-  overrides: [
-    {
-      files: ['tests/**/*.ts'],
-      parserOptions: {
-        project: './tsconfig.eslint.json',
-        tsconfigRootDir: __dirname,
-      },
-    },
+  ignorePatterns: [
+    'dist/',
+    'node_modules/',
+    'vitest.config.ts',
+    'vitest.config.base.ts',
+    '.eslintrc.cjs',
+    'commitlint.config.js',
   ],
 }

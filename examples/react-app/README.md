@@ -9,12 +9,11 @@ A minimal React app that fetches one entry.
 ## Setup
 
 ```bash
-# from the repo root: build the mock so the example can import it
-npm install && npm run build
+# from the repo root
+pnpm install
+pnpm turbo run test --filter=contentful-mock-react-example   # runs against the mock, no network
 
 cd examples/react-app
-npm install
-npm test                 # runs against the mock, no network
-cp .env.example .env     # add real credentials to use `npm run dev`
-npm run dev
+cp .env.example .env     # add real credentials to use `pnpm dev`
+pnpm dev
 ```

@@ -1,0 +1,6 @@
+{
+  "//": "Shared by every package's tsconfig.eslint.json (used by ESLint and `typecheck`): sources and tests.",
+  "extends": "./tsconfig.base.json",
+  "include": ["${configDir}/src/**/*", "${configDir}/tests/**/*"],
+  "exclude": ["${configDir}/node_modules", "${configDir}/dist"]
+}

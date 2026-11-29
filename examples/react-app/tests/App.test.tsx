@@ -1,4 +1,4 @@
-import type { SeedData } from '@tallio/contentful-mock'
+import type { SeedData } from '@tallio/contentful-mock-core'
 import { render, screen } from '@testing-library/react'
 
 const { SPACE, seedData } = vi.hoisted(() => {
@@ -33,7 +33,8 @@ const { SPACE, seedData } = vi.hoisted(() => {
 // Swap the real client (src/contentful.ts) for the mock one.
 // vi.mock is hoisted, so the factory imports the mock lazily.
 vi.mock('../src/contentful', async () => {
-  const { MemoryStore, createDeliveryClient } = await import('@tallio/contentful-mock')
+  const { MemoryStore } = await import('@tallio/contentful-mock-core')
+  const { createDeliveryClient } = await import('@tallio/contentful-mock')
   const store = new MemoryStore()
   store.seed(SPACE, 'master', seedData)
   return { client: createDeliveryClient({ store, space: SPACE, environment: 'master' }) }

@@ -13,6 +13,7 @@
   "devDependencies": {
     "@tallio/contentful-management-mock": "workspace:*",
     "@tallio/contentful-mock": "workspace:*",
+    "@tallio/contentful-mock-core": "workspace:*",
     "@types/node": "^26.6.6",
     "typescript": "^5.5.0"
   }

@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@tallio/contentful-mock": "workspace:*",
+    "@tallio/contentful-mock-core": "workspace:*",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
     "@types/react": "^18.3.12",

@@ -15,8 +15,10 @@ Need the Delivery API as well? See [`@tallio/contentful-mock`](https://github.co
 ## Installation
 
 ```bash
-npm install --save-dev @tallio/contentful-management-mock
+npm install --save-dev @tallio/contentful-management-mock @tallio/contentful-mock-core
 ```
+
+Also install [`@tallio/contentful-mock-core`](https://github.com/teunv-tallio/contentful-mock/tree/master/packages/core). It provides `MemoryStore`, `ContentfulError` and the store types (`EntryProps`, `SeedData`, ...); this package does not re-export them.
 
 `contentful-management` is an optional peer dependency. Install it if you use its types or want to compare against the real client:
 
@@ -29,7 +31,8 @@ npm install contentful-management
 ### Plain client
 
 ```ts
-import { MemoryStore, createPlainClient } from '@tallio/contentful-management-mock'
+import { MemoryStore } from '@tallio/contentful-mock-core'
+import { createPlainClient } from '@tallio/contentful-management-mock'
 
 const store = new MemoryStore()
 const client = createPlainClient({ store })
@@ -60,7 +63,8 @@ console.log(published.sys.publishedVersion) // 1
 ### Chained client
 
 ```ts
-import { MemoryStore, createChainedClient } from '@tallio/contentful-management-mock'
+import { MemoryStore } from '@tallio/contentful-mock-core'
+import { createChainedClient } from '@tallio/contentful-management-mock'
 
 const store = new MemoryStore()
 const client = createChainedClient({ store })
@@ -81,7 +85,8 @@ await entry.delete()
 The same `MemoryStore` instance is passed to both clients, so publishing via the management API makes content immediately available via the delivery API:
 
 ```ts
-import { MemoryStore, createDeliveryClient } from '@tallio/contentful-mock'
+import { createDeliveryClient } from '@tallio/contentful-mock'
+import { MemoryStore } from '@tallio/contentful-mock-core'
 import { createPlainClient } from '@tallio/contentful-management-mock'
 
 const store = new MemoryStore()
@@ -239,7 +244,7 @@ Pagination:
 All errors thrown are instances of `ContentfulError`:
 
 ```ts
-import { ContentfulError } from '@tallio/contentful-management-mock'
+import { ContentfulError } from '@tallio/contentful-mock-core'
 
 try {
   await client.entry.get({ spaceId: 'space', environmentId: 'master', entryId: 'missing' })

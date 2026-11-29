@@ -13,8 +13,10 @@ Need the Management API as well? See [`@tallio/contentful-management-mock`](http
 ## Installation
 
 ```bash
-npm install --save-dev @tallio/contentful-mock
+npm install --save-dev @tallio/contentful-mock @tallio/contentful-mock-core
 ```
+
+Also install [`@tallio/contentful-mock-core`](https://github.com/teunv-tallio/contentful-mock/tree/master/packages/core). It provides `MemoryStore`, `ContentfulError` and the store types (`EntryProps`, `SeedData`, ...); this package does not re-export them.
 
 `contentful` is an optional peer dependency. Install it if you use its types or want to compare against the real client:
 
@@ -25,7 +27,8 @@ npm install contentful
 ## Quick start
 
 ```ts
-import { MemoryStore, createDeliveryClient } from '@tallio/contentful-mock'
+import { createDeliveryClient } from '@tallio/contentful-mock'
+import { MemoryStore } from '@tallio/contentful-mock-core'
 
 const store = new MemoryStore()
 
@@ -73,7 +76,8 @@ console.log(entries.total) // 1
 The same `MemoryStore` instance is passed to both clients, so publishing via the management API makes content immediately available via the delivery API:
 
 ```ts
-import { MemoryStore, createDeliveryClient } from '@tallio/contentful-mock'
+import { createDeliveryClient } from '@tallio/contentful-mock'
+import { MemoryStore } from '@tallio/contentful-mock-core'
 import { createPlainClient } from '@tallio/contentful-management-mock'
 
 const store = new MemoryStore()
@@ -195,7 +199,7 @@ Circular links are automatically detected and skipped.
 All errors thrown are instances of `ContentfulError`:
 
 ```ts
-import { ContentfulError } from '@tallio/contentful-mock'
+import { ContentfulError } from '@tallio/contentful-mock-core'
 
 try {
   await delivery.getEntry('missing')

@@ -6,11 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A pnpm workspace + Turborepo monorepo with in-memory mocks for the Contentful Delivery API (CDA) and Contentful Management API (CMA). They are drop-in replacements for the official `contentful` (v11) and `contentful-management` (v12) npm packages and need no Contentful account or network access.
 
-| Package                              | Path                                  | Purpose                                                                                                                                     |
-| ------------------------------------ | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@tallio/contentful-mock-core`       | `packages/core`                       | Internal: `MemoryStore`, `QueryEngine`, `ContentfulError`, sys/collection helpers. Published only as a runtime dependency of the other two. |
-| `@tallio/contentful-mock`            | `packages/contentful-mock`            | Delivery/preview mock                                                                                                                       |
-| `@tallio/contentful-management-mock` | `packages/contentful-management-mock` | Plain + chained management mocks                                                                                                            |
+| Package                              | Path                                  | Purpose                                                                                                                           |
+| ------------------------------------ | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `@tallio/contentful-mock-core`       | `packages/core`                       | `MemoryStore`, `ContentfulError`, store types, `QueryEngine`, sys/collection helpers. Users install it next to the mock they use. |
+| `@tallio/contentful-mock`            | `packages/contentful-mock`            | Delivery/preview mock                                                                                                             |
+| `@tallio/contentful-management-mock` | `packages/contentful-management-mock` | Plain + chained management mocks                                                                                                  |
 
 Releases use Changesets and are **manual only**: `release.yml` runs only on `workflow_dispatch` (from master), never on a merge or push. Never add a push trigger to `release.yml`. See DEPLOYING.md.
 
@@ -85,11 +85,11 @@ packages/
     utils/collection.ts            makeCollection helper for Array responses
     utils/ContentfulError.ts       Error class with status/statusText/details
   contentful-mock/src/
-    index.ts                       Public exports (+ re-exports MemoryStore, ContentfulError, store types)
+    index.ts                       Public exports (delivery clients only; nothing from core)
     delivery/createDeliveryClient.ts   Mock CDA factory
     delivery/transformers.ts       CMA format → CDA format (toCdaEntry, toCdaAsset, resolveLinks)
   contentful-management-mock/src/
-    index.ts                       Public exports (+ re-exports MemoryStore, ContentfulError, store types)
+    index.ts                       Public exports (management clients only; nothing from core)
     management/plain/PlainClient.ts     Mock CMA plain client (entry/asset/contentType namespaces)
     management/chained/ChainedClient.ts Mock CMA chained client (space → env → entity)
   test-utils/src/index.ts          Private (never published) test factories: createStore, makeEntry,
@@ -101,4 +101,6 @@ examples/react-app                 React app tested against the delivery mock
 
 Shared config is at the root: `tsconfig.base.json` and `tsconfig.eslint.base.json` use `${configDir}`, so each package's `tsconfig*.json` is a single `extends`. Each package's `vitest.config.ts` extends `vitest.config.base.ts` with `mergeConfig`. The examples are linted and type-checked too.
 
-Code shared by delivery and management belongs in core and must be exported from `packages/core/src/index.ts`. The management tests use `@tallio/contentful-mock` (a workspace devDependency) for delivery round-trip tests.
+Code shared by delivery and management belongs in core and must be exported from `packages/core/src/index.ts`.
+
+**No re-exports from core.** `@tallio/contentful-mock` and `@tallio/contentful-management-mock` must not re-export anything from `@tallio/contentful-mock-core`. Users install core themselves and import `MemoryStore`, `ContentfulError` and the store types from it.

@@ -8,21 +8,24 @@ In-memory mocks for the [Contentful Delivery API](https://www.contentful.com/dev
 | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
 | [`@tallio/contentful-mock`](packages/contentful-mock)                       | [`contentful`](https://www.npmjs.com/package/contentful) (CDA + Preview)                         | [README](packages/contentful-mock/README.md)            |
 | [`@tallio/contentful-management-mock`](packages/contentful-management-mock) | [`contentful-management`](https://www.npmjs.com/package/contentful-management) (plain + chained) | [README](packages/contentful-management-mock/README.md) |
-| [`@tallio/contentful-mock-core`](packages/core)                             | Internal: shared store and query engine. Don't use directly.                                     | [README](packages/core/README.md)                       |
+| [`@tallio/contentful-mock-core`](packages/core)                             | Shared `MemoryStore`, `ContentfulError` and store types. Install it next to either mock.         | [README](packages/core/README.md)                       |
 
-Install only the mock for the SDK you use:
+Install the mock for the SDK you use, together with the core package:
 
 ```bash
-npm install --save-dev @tallio/contentful-mock             # Delivery API
-npm install --save-dev @tallio/contentful-management-mock  # Management API
+npm install --save-dev @tallio/contentful-mock @tallio/contentful-mock-core             # Delivery API
+npm install --save-dev @tallio/contentful-management-mock @tallio/contentful-mock-core  # Management API
 ```
+
+`MemoryStore`, `ContentfulError` and the store types are imported from `@tallio/contentful-mock-core`. The mock packages don't re-export them.
 
 ## Using both mocks together
 
 The same `MemoryStore` instance is passed to both clients, so publishing via the management API makes content immediately available via the delivery API:
 
 ```ts
-import { MemoryStore, createDeliveryClient } from '@tallio/contentful-mock'
+import { createDeliveryClient } from '@tallio/contentful-mock'
+import { MemoryStore } from '@tallio/contentful-mock-core'
 import { createPlainClient } from '@tallio/contentful-management-mock'
 
 const store = new MemoryStore()

@@ -17,7 +17,7 @@ Requires Node.js 22 or newer (`engines.node` in each `package.json`).
 
 This is a [pnpm](https://pnpm.io) workspace orchestrated with [Turborepo](https://turborepo.com):
 
-- `packages/core`: `MemoryStore`, query engine, `ContentfulError`, `sys` helpers (`@tallio/contentful-mock-core`, internal)
+- `packages/core`: `MemoryStore`, query engine, `ContentfulError`, `sys` helpers (`@tallio/contentful-mock-core`, installed by users next to the mocks)
 - `packages/contentful-mock`: delivery/preview mock (`@tallio/contentful-mock`)
 - `packages/contentful-management-mock`: plain and chained management mocks (`@tallio/contentful-management-mock`)
 - `packages/test-utils`: shared test factories (`@tallio/contentful-mock-test-utils`, private, never published)
@@ -49,6 +49,7 @@ To run a single test file: `cd packages/contentful-mock && pnpm exec vitest run 
 - The mock should behave like the real Contentful APIs. When in doubt, compare against the official `contentful` / `contentful-management` packages and add a test for the behaviour.
 - Keep CMA (locale-keyed fields, read from `props`) and CDA (locale-unwrapped fields, read from `publishedProps`) concerns separate. See `CLAUDE.md` for the architecture.
 - Code used by both mocks belongs in `packages/core` and must be exported from its `src/index.ts`.
+- Don't re-export anything from `@tallio/contentful-mock-core` in `@tallio/contentful-mock` or `@tallio/contentful-management-mock`. Users install core themselves and import `MemoryStore`, `ContentfulError` and the store types from it. ESLint (`no-restricted-syntax`) rejects such re-exports.
 - Throw `ContentfulError` for 404, 409 and 422 conditions.
 - Bug fixes should include a regression test.
 - Use one import statement per module, with type-only names inlined (`import { QueryEngine, type MemoryStore } from '@tallio/contentful-mock-core'`). This is enforced by ESLint (`import/no-duplicates`): `pnpm lint` reports duplicates, and `pnpm exec eslint --fix` merges them. Check the result: the autofix can produce invalid code for multi-line `import type { ... }` lists.
